@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Timekind</string>
+    <string name="tab_clock">Clock</string>
+    <string name="tab_alarm">Alarm</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stopwatch</string>
+    <color name="launcher_background">#D7E3FF</color>
+    <style name="Theme.Timekind" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#FAF8FF</item>
+    </style>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:layoutDirection="ltr"
+    android:orientation="horizontal">
+
+    <Button
+        android:id="@+id/widget_timer_one"
+        style="@style/widget_timer_tile"
+        android:background="@drawable/widget_timer_one_surface"
+        android:contentDescription="@string/widget_timer_one_action"
+        android:text="@string/widget_timer_one_label"
+        android:textColor="@color/widget_clock_on_surface" />
+
+    <Button
+        android:id="@+id/widget_timer_five"
+        style="@style/widget_timer_tile"
+        android:layout_marginStart="3dp"
+        android:background="@drawable/widget_timer_five_surface"
+        android:contentDescription="@string/widget_timer_five_action"
+        android:text="@string/widget_timer_five_label"
+        android:textColor="@color/widget_clock_on_home_surface" />
+</LinearLayout>

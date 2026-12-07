@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solar v2 · 480 Design · BoldDuotone/bell · CC BY 4.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="128dp" android:height="56dp" android:viewportWidth="128" android:viewportHeight="56">
+    <path android:fillColor="@color/widget_clock_home_surface"
+        android:pathData="M12 0H100A28 28 0 0 1 100 56H12Q0 56 0 44V12Q0 0 12 0Z" />
+    <path android:fillColor="@color/widget_clock_surface"
+        android:pathData="M57 6H71Q82 6 82 17V39Q82 50 71 50H57Q46 50 46 39V17Q46 6 57 6Z" />
+    <group android:translateX="52" android:translateY="16">
+        <path android:fillColor="@color/widget_clock_on_surface" android:fillAlpha="0.62"
+            android:pathData="M18.7491 9V9.7041C18.7491 10.5491 18.9903 11.3752 19.4422 12.0782L20.5496 13.8012C21.5612 15.3749 20.789 17.5139 19.0296 18.0116C14.4273 19.3134 9.57274 19.3134 4.97036 18.0116C3.21105 17.5139 2.43882 15.3749 3.45036 13.8012L4.5578 12.0782C5.00972 11.3752 5.25087 10.5491 5.25087 9.7041V9C5.25087 5.13401 8.27256 2 12 2C15.7274 2 18.7491 5.13401 18.7491 9Z" />
+        <path android:fillColor="@color/widget_clock_on_surface"
+            android:pathData="M7.24316 18.5452C7.8941 20.5504 9.77767 22 11.9998 22C14.222 22 16.1055 20.5504 16.7565 18.5452C13.611 19.1355 10.3886 19.1355 7.24316 18.5452Z" />
+    </group>
+</vector>

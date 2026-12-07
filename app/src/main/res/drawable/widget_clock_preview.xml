@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="64dp" android:viewportWidth="144" android:viewportHeight="64">
+    <path android:fillColor="@color/widget_clock_surface"
+        android:pathData="M32 0H130Q144 0 144 14V50Q144 64 130 64H32A32 32 0 0 1 32 0Z" />
+    <path android:strokeColor="@color/widget_clock_on_surface" android:strokeWidth="5.5"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M25 25L34 21V43 M52 21Q44 21 44 32Q44 43 52 43Q60 43 60 32Q60 21 52 21Z M70 28V28.5 M70 36V36.5 M88 21Q80 21 80 32Q80 43 88 43Q96 43 96 32Q96 21 88 21Z M111 32C100 30 102 21 111 21C120 21 122 30 111 32C123 34 122 43 111 43C100 43 99 34 111 32Z" />
+</vector>

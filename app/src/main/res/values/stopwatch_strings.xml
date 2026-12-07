@@ -1,0 +1,49 @@
+<resources>
+    <string name="stopwatch_ready">Ready</string>
+    <string name="stopwatch_running">Running</string>
+    <string name="stopwatch_paused">Paused</string>
+    <string name="stopwatch_interrupted">Interrupted</string>
+    <string name="stopwatch_interrupted_detail">Time stopped at the last saved point.</string>
+    <string name="stopwatch_start">Start</string>
+    <string name="stopwatch_pause">Pause</string>
+    <string name="stopwatch_resume">Resume</string>
+    <string name="stopwatch_lap">Lap</string>
+    <string name="stopwatch_reset">Reset</string>
+    <string name="stopwatch_share">Share</string>
+    <string name="stopwatch_undo_lap">Undo last lap</string>
+    <string name="stopwatch_lap_number">Lap %1$d</string>
+    <string name="stopwatch_total_time">Total time</string>
+    <string name="stopwatch_total">Total</string>
+    <string name="stopwatch_elapsed_time">Elapsed time</string>
+    <string name="stopwatch_split">Split</string>
+    <string name="stopwatch_unmarked_split">Unmarked split</string>
+    <string name="stopwatch_fastest">Fastest</string>
+    <string name="stopwatch_fastest_lap">Fastest lap</string>
+    <string name="stopwatch_lap_a11y">Lap %1$d, split %2$s, total %3$s</string>
+    <string name="stopwatch_confirm_reset">Reset stopwatch?</string>
+    <string name="stopwatch_reset_detail">This clears the elapsed time and all laps.</string>
+    <string name="stopwatch_cancel">Cancel</string>
+    <string name="stopwatch_snapshot_title">Stopwatch</string>
+    <string name="stopwatch_snapshot_line">%1$s: %2$s</string>
+    <string name="stopwatch_snapshot_lap">%1$s: %2$s lap, %3$s total</string>
+    <plurals name="stopwatch_lap_count">
+        <item quantity="one">%d lap</item>
+        <item quantity="other">%d laps</item>
+    </plurals>
+    <plurals name="stopwatch_spoken_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <plurals name="stopwatch_spoken_minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="stopwatch_spoken_seconds">
+        <item quantity="one">%d second</item>
+        <item quantity="other">%d seconds</item>
+    </plurals>
+    <plurals name="stopwatch_spoken_hundredths">
+        <item quantity="one">%d hundredth of a second</item>
+        <item quantity="other">%d hundredths of a second</item>
+    </plurals>
+</resources>

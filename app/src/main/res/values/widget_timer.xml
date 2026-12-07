@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_timer_name">Timers</string>
+    <string name="widget_timer_description">Fill a 1- or 5-minute timer. Tap Start in Timer to run it.</string>
+    <string name="widget_timer_one_label">1 <small>min</small></string>
+    <string name="widget_timer_one_action">Prefill a 1-minute timer</string>
+    <string name="widget_timer_five_label">5 <small>min</small></string>
+    <string name="widget_timer_five_action">Prefill a 5-minute timer</string>
+
+    <style name="widget_timer_tile" parent="widget_clock_face_text">
+        <item name="android:autoSizeMaxTextSize">28sp</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:focusable">true</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+</resources>

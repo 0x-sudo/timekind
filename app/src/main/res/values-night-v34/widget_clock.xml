@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_clock_surface">@android:color/system_primary_container_dark</color>
+    <color name="widget_clock_on_surface">@android:color/system_on_primary_container_dark</color>
+    <color name="widget_clock_home_surface">@android:color/system_surface_container_high_dark</color>
+    <color name="widget_clock_on_home_surface">@android:color/system_on_surface_variant_dark</color>
+</resources>

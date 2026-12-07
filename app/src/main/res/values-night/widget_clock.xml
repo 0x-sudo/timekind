@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_clock_surface">#394773</color>
+    <color name="widget_clock_on_surface">#DAE2FF</color>
+    <color name="widget_clock_home_surface">#2B3042</color>
+    <color name="widget_clock_on_home_surface">#DDE2F9</color>
+</resources>

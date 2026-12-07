@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_clock_surface"
+    android:baselineAligned="false"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="48dp"
+    android:orientation="horizontal"
+    android:padding="6dp"
+    android:screenReaderFocusable="true">
+
+    <TextClock
+        style="@style/widget_clock_face_text"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:paddingHorizontal="6dp" />
+
+    <LinearLayout
+        android:id="@+id/widget_home_panel"
+        android:layout_width="88dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/widget_clock_home_surface"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="4dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="10dp"
+            android:autoSizeStepGranularity="1dp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/widget_clock_home"
+            android:textColor="@color/widget_clock_on_home_surface" />
+
+        <TextClock
+            android:id="@+id/widget_home_time"
+            style="@style/widget_clock_time_text"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="25sp"
+            android:textColor="@color/widget_clock_on_home_surface" />
+    </LinearLayout>
+</LinearLayout>

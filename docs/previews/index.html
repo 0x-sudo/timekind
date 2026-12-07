@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timekind · Wake signal</title>
+<style>
+@font-face{font-family:Flex;src:url(../../app/src/main/res/font/timekind_flex.ttf);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#edece6;color:#242621;font-family:Flex,system-ui,sans-serif}
+main{max-width:1020px;margin:auto;min-height:100svh;display:grid;grid-template-columns:1fr minmax(300px,384px);gap:clamp(40px,7vw,110px);align-items:center;padding:36px}
+aside{max-width:360px}small,.eyebrow,legend,.brand{font:600 .72rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:12px}.mark{width:24px;height:24px;border:6px double;border-radius:50%}
+h1{font-size:clamp(54px,6vw,84px);line-height:.91;letter-spacing:-.045em;margin:36px 0 18px;font-variation-settings:"ROND" 75}aside p{font-size:1.06rem;line-height:1.5;max-width:32ch}.tools{margin-top:32px;border-top:1px solid #bcbdb2;padding-top:18px}fieldset{border:0;padding:0;margin:0 0 12px}legend{color:#4b4e44;margin-bottom:3px}.choices{display:flex;flex-wrap:wrap;gap:4px}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid currentColor;outline-offset:3px}.choices button,.replay{min-height:48px;border:0;border-radius:16px;background:#dfdfd6;color:#32372d;padding:0 15px}.choices button[aria-pressed=true]{background:#33372f;color:white}.note{font-size:.83rem;line-height:1.5;color:#515449}.replay{background:none;padding:0;text-decoration:underline}.phone{container-type:inline-size;position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:690px;height:min(760px,92svh);border:6px solid #222420;border-radius:40px;overflow:hidden;background:var(--face);color:var(--ink);box-shadow:0 18px 50px #31332c27}
+.status{min-height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:14px;font-weight:650}.status svg{width:47px;height:16px;fill:currentColor}.appname{margin:20px 24px 0;font-size:14px;font-weight:700;letter-spacing:.015em}.visual{position:relative;flex:1;min-height:180px;display:grid;place-items:center;overflow:hidden}.visual canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}.bell{width:34%;aspect-ratio:1;fill:currentColor;transform:rotate(-16deg)}.readout{text-align:center;padding:8px 12px 0}.state{font-weight:660;font-size:1rem}.time{font-size:clamp(68px,25cqw,106px);line-height:1.1;letter-spacing:-.04em;font-weight:850;font-variation-settings:"ROND" 100,"wdth" 108;font-variant-numeric:tabular-nums}.period{font-size:1.15rem;letter-spacing:0;margin-left:4px;font-weight:700}.date{font-size:1rem}.shelf{display:grid;grid-template-columns:1fr 1.3fr;gap:3px;padding:0 16px;margin:clamp(36px,7vh,66px) 0 28px}.shelf button{border:0;min-height:72px;padding:12px 6px;font-weight:680;font-size:1.08rem}.stop{background:var(--ink);color:var(--face);border-radius:40px 10px 10px 40px}.shelf .snooze{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--onsecondary) 35%,transparent)}.snooze{background:var(--secondary);color:var(--onsecondary);border-radius:10px 40px 40px 10px}.gesture{margin:0 auto 9px;width:88px;height:4px;background:currentColor;border-radius:9px}.ended .bell{transform:none;width:20%}.ended canvas{visibility:hidden}.ended .shelf{visibility:hidden}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:740px){main{display:flex;flex-direction:column;padding:16px;gap:30px}.phone{order:-1;width:min(100%,384px);min-height:620px;height:min(740px,93svh)}aside{width:100%;padding-bottom:24px}h1{margin-top:16px}.tools{margin-top:18px}}
+@media(max-width:360px){.shelf{grid-template-columns:1fr}.shelf button{min-height:52px}.stop{border-radius:28px 28px 8px 8px}.snooze{border-radius:8px 8px 28px 28px}}
+
+.widget-study{max-width:1020px;margin:0 auto;padding:44px 36px 64px;border-top:1px solid #bcbdb2}.widget-study h2{font-size:clamp(36px,5vw,56px);letter-spacing:-.055em;line-height:1.02;margin:14px 0 22px}.launcher{--paper:#ecece8;--print:#333430;--key:#d0d1ca;display:flex;flex-wrap:wrap;align-items:center;gap:20px;padding:28px;border-radius:32px;background-color:#b7b9b0;background-image:repeating-linear-gradient(145deg,transparent 0 23px,#ffffff12 23px 24px)}.launcher.dark{--print:#dedfd8;--paper:#32342f;--key:#484b43;background-color:#232521}.widget{height:80px;border:0;background:var(--paper);color:var(--print);font-family:inherit}.clock-widget{width:186px;border-radius:42px 18px 18px 42px;white-space:nowrap;font-size:48px;font-weight:800;letter-spacing:-.055em}.widget em{font-size:14px;font-style:normal;letter-spacing:0}.alarm-widget{display:flex;align-items:center;gap:9px;padding:6px;width:178px;border-radius:17px 35px 35px 17px;text-align:left}.alarm-widget svg{width:48px;height:64px;padding:11px;background:var(--key);border-radius:12px;fill:currentColor}.alarm-widget span{font-weight:650;font-size:14px}.alarm-widget strong{display:block;white-space:nowrap;font-size:27px;letter-spacing:-.045em}.timer-widget{display:flex;gap:3px;background:none}.timer-widget button{width:78px;border:0;display:grid;place-content:center;justify-items:center;gap:8px;font-family:inherit;font-size:19px;font-weight:720;color:var(--print);background:var(--paper);border-radius:28px 7px 7px 28px}.timer-widget button+button{background:var(--key);border-radius:7px 28px 28px 7px}.notches{display:block;width:4px;height:9px;border-radius:1px;background:currentColor}.five .notches{width:32px;background:repeating-linear-gradient(to right,currentColor 0 4px,transparent 4px 7px)}.widget-feedback{display:block;margin:14px 0 24px;font-weight:600;min-height:1.5em}.widget-study p{line-height:1.5;max-width:74ch}.widget-study strong{font-weight:720}@media(max-width:740px){.widget-study{padding:28px 16px}.launcher{gap:12px;padding:18px}}
+</style>
+<main><aside><div class="brand"><span class="mark" aria-hidden="true"></span>Timekind / Alarm</div><h1>Wake signal</h1><p>When the alarm rings, the bell gets the whole width of the screen. Stop or snooze it and the echoes fall silent.</p>
+<div class="tools"><fieldset><legend>Palette</legend><div class="choices" id="palette"><button>Moss</button><button>Violet</button><button>System</button></div></fieldset><fieldset><legend>Appearance</legend><div class="choices" id="mode"><button>Light</button><button>Dark</button></div></fieldset><button class="replay" id="replay">Replay alarm</button></div>
+<p class="note">Sample alarm · Mon, Dec 7 at 6:45 AM.<br>Silent simulation; the final frame confirms the tap before the real ringing screen would close. System uses a monochrome wallpaper sample.</p></aside>
+<section class="phone" aria-label="Sample Android alarm screen"><div class="status" aria-hidden="true"><span>6:45</span><svg viewBox="0 0 50 16"><path d="M0 4Q8 -2 16 4L8 13Z M18 13 30 1V13Z M36 3h3V1h5v2h3v11H36Z"/></svg></div><div class="appname">Timekind</div>
+<div class="visual" aria-hidden="true"><canvas></canvas><svg class="bell" viewBox="0 0 24 24"><path opacity="0.62" d="M18.7491 9V9.7041C18.7491 10.5491 18.9903 11.3752 19.4422 12.0782L20.5496 13.8012C21.5612 15.3749 20.789 17.5139 19.0296 18.0116C14.4273 19.3134 9.57274 19.3134 4.97036 18.0116C3.21105 17.5139 2.43882 15.3749 3.45036 13.8012L4.5578 12.0782C5.00972 11.3752 5.25087 10.5491 5.25087 9.7041V9C5.25087 5.13401 8.27256 2 12 2C15.7274 2 18.7491 5.13401 18.7491 9Z"/><path opacity="1" d="M7.24316 18.5452C7.8941 20.5504 9.77767 22 11.9998 22C14.222 22 16.1055 20.5504 16.7565 18.5452C13.611 19.1355 10.3886 19.1355 7.24316 18.5452Z"/></svg></div>
+<div class="readout" aria-live="polite"><div class="state">Alarm ringing</div><div class="time"><span id="digits">6:45</span><span class="period">AM</span></div><div class="date">Mon, Dec 7</div></div>
+<div class="shelf"><button class="stop">Stop</button><button class="snooze">Snooze 5 min</button></div><div class="gesture" aria-hidden="true"></div></section></main>
+<section class="widget-study" aria-label="Home screen widgets"><small>Timekind / Widgets</small><h2>Three ways in</h2>
+<div class="launcher" aria-label="Sample monochrome wallpaper"><button class="widget clock-widget" data-result="Clock opens at the local time." aria-label="Open Clock, 5:09 PM">5:09 <em>PM</em></button>
+<button class="widget alarm-widget" data-result="Alarm opens at the next scheduled wake-up: Tuesday, 7:00 AM." aria-label="Open Next alarm, Tue 7:00 AM"><svg aria-hidden="true" viewBox="0 0 24 24"><path opacity="0.62" d="M18.7491 9V9.7041C18.7491 10.5491 18.9903 11.3752 19.4422 12.0782L20.5496 13.8012C21.5612 15.3749 20.789 17.5139 19.0296 18.0116C14.4273 19.3134 9.57274 19.3134 4.97036 18.0116C3.21105 17.5139 2.43882 15.3749 3.45036 13.8012L4.5578 12.0782C5.00972 11.3752 5.25087 10.5491 5.25087 9.7041V9C5.25087 5.13401 8.27256 2 12 2C15.7274 2 18.7491 5.13401 18.7491 9Z"/><path opacity="1" d="M7.24316 18.5452C7.8941 20.5504 9.77767 22 11.9998 22C14.222 22 16.1055 20.5504 16.7565 18.5452C13.611 19.1355 10.3886 19.1355 7.24316 18.5452Z"/></svg><span>Tue<strong>7:00 <em>AM</em></strong></span></button>
+<div class="widget timer-widget" role="group" aria-label="Timer presets"><button data-result="Timer opens with 00:01:00 entered. Start is still required." aria-label="Prefill timer, 1 minute"><i class="notches" aria-hidden="true"></i>1 min</button><button class="five" data-result="Timer opens with 00:05:00 entered. Start is still required." aria-label="Prefill timer, 5 minutes"><i class="notches" aria-hidden="true"></i>5 min</button></div></div>
+<output class="widget-feedback">Select a widget to preview its tap.</output>
+<p>The Clock gives its width to host-rendered digits. The scheduled bell stands upright and quiet; only a ringing alarm gets the printed echo. One or five notches identify the two timer keys by sight. Widget colors follow the launcher, independently of the app palette.</p>
+<p><strong>Across the app:</strong> Clock keeps one digital time and a short date. Timer can reuse the preset keys and reserve its fill for an actual countdown. Stopwatch keeps its live digits steady; only a recorded lap gets a mark. No sensor, sound-level reading, or extra clock tick is needed.</p></section>
+<script>
+const phone=document.querySelector('.phone'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const schemes={"Moss": {"Light": ["#D9E8C1", "#3E4B2E", "#E1E4D1", "#44483A"], "Dark": ["#3E4B2E", "#D9E8C1", "#44483A", "#E1E4D1"]}, "Violet": {"Light": ["#E0E0FF", "#393F87", "#DEE1F9", "#424659"], "Dark": ["#393F87", "#E0E0FF", "#424659", "#DEE1F9"]}, "System": {"Light": ["#e1e1df", "#30312f", "#cdceca", "#242522"], "Dark": ["#333432", "#e4e4e0", "#484945", "#ecece9"]}};
+let palette='Moss',mode='Light';
+const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+// Draw once per size or palette change. The still echo is a state cue, never a meter.
+function draw(){
+  const width=Math.round(canvas.clientWidth/2),height=Math.round(canvas.clientHeight/2);
+  canvas.width=width;canvas.height=height;
+  ctx.fillStyle=getComputedStyle(phone).getPropertyValue('--ink');
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const dx=(x-width*.5)/width,dy=(y-height*.53)/width;
+    const r=Math.hypot(dx+.19*dy,dy*1.5);
+    const angle=Math.abs(dx)/Math.max(.001,r);
+    const fade=Math.max(0,Math.min(1,(r-.18)*22,(.60-r)*9));
+    const ridge=Math.max(0,Math.cos((r-.22)*68));
+    const density=fade*Math.pow(Math.min(1,angle),2.5)*Math.pow(ridge,.62);
+    if(density>(bayer[(y%4)*4+x%4]+.5)/16)ctx.fillRect(x,y,1,1);
+  }
+}
+function theme(){
+  document.querySelector('.launcher').classList.toggle('dark',mode==='Dark');
+  const roles=schemes[palette][mode];
+  ['face','ink','secondary','onsecondary'].forEach((name,i)=>phone.style.setProperty('--'+name,roles[i]));
+  for(const button of document.querySelectorAll('.choices button'))button.setAttribute('aria-pressed',String([palette,mode].includes(button.textContent)));
+  draw();
+}
+for(const button of document.querySelectorAll('.choices button'))button.onclick=()=>{
+  if(button.parentElement.id==='palette')palette=button.textContent;else mode=button.textContent;
+  theme();
+};
+function setState(action){
+  const ringing=action==='ring';
+  phone.classList.toggle('ended',!ringing);
+  document.querySelector('.state').textContent=ringing?'Alarm ringing':action==='snooze'?'Snoozed until':'Alarm stopped';
+  document.querySelector('#digits').textContent=action==='snooze'?'6:50':'6:45';
+  if(!ringing)document.querySelector('#replay').focus({preventScroll:true});
+}
+document.querySelector('.stop').onclick=()=>setState('stop');
+document.querySelector('.snooze').onclick=()=>setState('snooze');
+document.querySelector('#replay').onclick=()=>{setState('ring');document.querySelector('.stop').focus({preventScroll:true});phone.scrollIntoView({block:'nearest'});};
+for(const widget of document.querySelectorAll('[data-result]'))widget.onclick=()=>document.querySelector('.widget-feedback').textContent=widget.dataset.result;
+console.assert(document.querySelectorAll('.launcher button').length===4 && schemes.Violet.Dark.length===4);
+new ResizeObserver(draw).observe(canvas.parentElement);theme();
+</script></html>

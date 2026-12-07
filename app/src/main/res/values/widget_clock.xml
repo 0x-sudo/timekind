@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_clock_name">Clock</string>
+    <string name="widget_clock_description">Local time. Widen the widget to show your Home time, if set.</string>
+    <string name="widget_clock_home">Home</string>
+    <string name="widget_clock_preview_time" translatable="false">10:08</string>
+
+    <style name="widget_clock_time_text">
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">10dp</item>
+        <item name="android:autoSizeStepGranularity">1dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="widget_clock_face_text" parent="widget_clock_time_text">
+        <item name="android:autoSizeMaxTextSize">56sp</item>
+        <item name="android:fontFamily">@font/timekind_flex</item>
+        <item name="android:fontVariationSettings">\'wght\' 820, \'ROND\' 100</item>
+        <item name="android:textColor">@color/widget_clock_on_surface</item>
+    </style>
+
+    <color name="widget_clock_surface">#DAE2FF</color>
+    <color name="widget_clock_on_surface">#11204A</color>
+    <color name="widget_clock_home_surface">#EFF0FB</color>
+    <color name="widget_clock_on_home_surface">#191E30</color>
+</resources>

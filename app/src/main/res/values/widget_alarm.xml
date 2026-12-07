@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_alarm_name">Next alarm</string>
+    <string name="widget_alarm_description">See your next scheduled alarm.</string>
+    <string name="widget_alarm_empty">No alarm</string>
+    <string name="widget_alarm_empty_description">No upcoming alarm. Open Alarm.</string>
+    <string name="widget_alarm_unavailable">Not scheduled</string>
+    <string name="widget_alarm_unavailable_description">No alarm is scheduled. Open Alarm to check.</string>
+    <string name="widget_alarm_scheduled">Next alarm: %1$s, %2$s. Open Alarm.</string>
+
+    <style name="widget_alarm_text" parent="widget_clock_time_text">
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textColor">@color/widget_clock_on_home_surface</item>
+    </style>
+</resources>
