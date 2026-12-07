@@ -10,8 +10,8 @@ android {
         applicationId = "dev.timekind.clock"
         minSdk = 28
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
     buildFeatures { compose = true }
     buildTypes {
