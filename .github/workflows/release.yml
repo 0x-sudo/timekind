@@ -1,4 +1,4 @@
-name: Draft APK release
+name: Publish APK release
 
 on:
   push:
@@ -77,8 +77,11 @@ jobs:
             --out timekind.apk "$unsigned_apk"
           "$tools/apksigner" verify timekind.apk
 
-      - name: Create draft release
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
-        run: gh release create "$TAG" timekind.apk --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --draft
+        run: |
+          gh release create "$TAG" timekind.apk --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Timekind ${TAG#v}" --generate-notes \
+            --notes 'Download **timekind.apk** under Assets to install Timekind.'
