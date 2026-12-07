@@ -20,3 +20,4 @@ Back up the keystore. Keep the same signing key for updates. An APK signed with 
 1. Update `versionCode` and `versionName` in [`app/build.gradle.kts`](../app/build.gradle.kts).
 2. Commit and push the change, then push its version tag (for example, `v1.0.1`).
 3. Review the draft release and publish it when ready.
+To retry an existing tag after a workflow fix, open **Actions → Draft APK release → Run workflow**. Select `main` and enter the existing tag.
